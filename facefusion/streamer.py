@@ -90,6 +90,8 @@ def open_stream(stream_mode : StreamMode, stream_resolution : str, stream_fps : 
 			device_names = os.listdir(device_directory_path)
 
 			for device_name in device_names:
+				if device_name != os.environ.get('FACEFUSION_V4L2_DEVICE', 'video20'):
+					continue
 				device_path = '/dev/' + device_name
 				commands.extend(ffmpeg_builder.set_output(device_path))
 
